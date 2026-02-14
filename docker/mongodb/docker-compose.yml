@@ -1,0 +1,14 @@
+version: "3"
+
+services:
+  erp-api-mongo:
+    image: registry.cn-hangzhou.aliyuncs.com/majianle/erp-api-mongo:v1
+    container_name: erp-api-mongo
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongo
+      - MONGO_INITDB_ROOT_PASSWORD=mongo
+      - USERNAME=api
+      - PASSWORD=api
+      - DBNAME=erp_api

@@ -1,0 +1,41 @@
+services:
+  # PostgreSQL数据库
+  - type: pserv
+    name: erp-postgres
+    env: docker
+    plan: free
+    region: singapore
+    
+  # Web服务
+  - type: web
+    name: erp-api
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: erp-postgres
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: erp-postgres
+          property: port
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: erp-postgres
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: erp-postgres
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: erp-postgres
+          property: password

@@ -1,0 +1,13 @@
+version: "3"
+
+services:
+  erp-api-postgres:
+    image: registry.cn-hangzhou.aliyuncs.com/majianle/erp-api-postgres:v1
+    container_name: erp-api-postgres
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - USERNAME=api
+      - PASSWORD=api
+      - DBNAME=erp_api

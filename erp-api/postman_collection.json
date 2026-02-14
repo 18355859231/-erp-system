@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "ERP API",
+    "description": "百货公司进销存管理系统API测试集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "认证接口",
+      "item": [
+        {
+          "name": "用户登录",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "用户登出",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/auth/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "产品接口",
+      "item": [
+        {
+          "name": "创建产品",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"brand\": \"维达\",\n    \"name\": \"厨房清洁卫生湿巾\",\n    \"category_id\": \"040106\",\n    \"bar_code\": \"04010367\",\n    \"quantity_per_unit\": \"26片\",\n    \"unit_price\": 18.90,\n    \"units_in_stock\": 232,\n    \"units_sell\": 18,\n    \"units_total\": 250\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "查询产品详情",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "查询产品列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/products?limit=10&offset=0",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "订单接口",
+      "item": [
+        {
+          "name": "创建订单",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_id\": 1,\n    \"employee_id\": \"2017001\",\n    \"order_date\": \"2025-01-30T14:30:00\",\n    \"arrival_date\": \"2025-02-05T00:00:00\",\n    \"shipper_id\": 1,\n    \"freight\": 19.00,\n    \"contact\": \"魏芸\",\n    \"phone\": \"17644711101\",\n    \"ship_address\": \"裕华区建设大街123号\",\n    \"ship_province\": \"河北\",\n    \"ship_city\": \"石家庄\",\n    \"ship_region\": \"华北\",\n    \"tracking_number\": \"SF1234567890\",\n    \"items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 4,\n            \"unit_price\": 18.90,\n            \"actual_unit_price\": 18.90,\n            \"discount\": 0.0\n        },\n        {\n            \"product_id\": 2,\n            \"quantity\": 5,\n            \"unit_price\": 29.90,\n            \"actual_unit_price\": 28.41,\n            \"discount\": 0.05\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/orders",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "查询订单详情",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/orders/202501300001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "orders", "202501300001"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

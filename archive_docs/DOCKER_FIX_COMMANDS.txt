@@ -1,0 +1,22 @@
+Docker WSL 修复命令
+====================
+
+请以管理员身份打开PowerShell，然后逐条复制粘贴以下命令：
+
+1. 启用WSL：
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+
+2. 启用虚拟机平台：
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+
+3. 启用Hyper-V：
+dism.exe /online /enable-feature /featurename:Microsoft-Hyper-V /all /norestart
+
+4. 更新WSL：
+wsl --update
+
+5. 完成后，重启计算机（必须！）
+
+6. 重启后，再次启动Docker Desktop
+
+如果还有问题，请访问：https://aka.ms/wsl2kernel 下载WSL2内核更新包

@@ -1,0 +1,31 @@
+from app import create_app
+
+app = create_app()
+
+if __name__ == '__main__':
+    print("=" * 50)
+    print("ERP API 服务启动中...")
+    print("=" * 50)
+    print("访问地址: http://localhost:5000")
+    print("健康检查: http://localhost:5000/health")
+    print("API文档: http://localhost:5000/api")
+    print("-" * 50)
+    print("前端页面:")
+    print("  登录页面: http://localhost:5000/")
+    print("  注册页面: http://localhost:5000/register")
+    print("  仪表板: http://localhost:5000/dashboard")
+    print("  产品管理: http://localhost:5000/products")
+    print("  订单管理: http://localhost:5000/orders")
+    print("  分类管理: http://localhost:5000/categories")
+    print("  客户管理: http://localhost:5000/customers")
+    print("  员工管理: http://localhost:5000/employees")
+    print("  供应商管理: http://localhost:5000/suppliers")
+    print("  运输商管理: http://localhost:5000/shippers")
+    print("  用户管理: http://localhost:5000/authors")
+    print("=" * 50)
+    print("性能优化:")
+    print("  ✓ 数据库连接池已启用")
+    print("  ✓ 自动重载已禁用（提升性能）")
+    print("=" * 50)
+    # 开启debug模式以查看详细错误信息
+    app.run(host='0.0.0.0', port=5000, debug=True, use_reloader=False)
